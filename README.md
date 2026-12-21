@@ -34,15 +34,19 @@ A full-stack HR management platform built with Spring Boot, featuring role-based
 ```bash
    git clone https://github.com/Dhiachairet/Employee-Management-System-EMS-.git
 ```
-2. Create a MySQL database named `ems_db`
-3. Update `src/main/resources/application.properties`:
-```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/ems_db
-   spring.datasource.username=your_username
-   spring.datasource.password=your_password
-```
+2. Start MySQL. The app creates the `ems` database on first run.
+3. Configure it with environment variables (all optional for local development):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DB_URL` | `jdbc:mysql://localhost:3306/ems?createDatabaseIfNotExist=true...` | JDBC connection string |
+| `DB_USERNAME` | `root` | Database user |
+| `DB_PASSWORD` | *(empty)* | Database password |
+| `JWT_SECRET` | dev-only placeholder | Base64 key used to sign JWTs. **Set this anywhere outside local dev.** |
+| `SERVER_PORT` | `8801` | HTTP port |
+
 4. Run the app
 ```bash
    ./mvnw spring-boot:run
 ```
-5. Visit `http://localhost:8080`
+5. Visit `http://localhost:8801`
