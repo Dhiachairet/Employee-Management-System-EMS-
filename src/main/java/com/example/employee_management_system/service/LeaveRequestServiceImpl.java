@@ -33,17 +33,17 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
 
     @Override
     public LeaveRequest updateLeaveRequest(LeaveRequest leaveRequest) {
-        // Check if leave request exists
+
         LeaveRequest existingLeave = getLeaveRequestById(leaveRequest.getId());
 
-        // Update fields
+
         existingLeave.setStartDate(leaveRequest.getStartDate());
         existingLeave.setEndDate(leaveRequest.getEndDate());
         existingLeave.setLeaveType(leaveRequest.getLeaveType());
         existingLeave.setReason(leaveRequest.getReason());
         existingLeave.setStatus(leaveRequest.getStatus());
 
-        // Update employee if provided
+
         if (leaveRequest.getEmployee() != null) {
             existingLeave.setEmployee(leaveRequest.getEmployee());
         }
@@ -69,8 +69,7 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
 
     @Override
     public List<LeaveRequest> getLeaveRequestsByEmployeeId(Long employeeId) {
-        // This is essentially the same as getLeaveRequestsByEmployee
-        // You can either implement it the same way or add custom logic
+
         return leaveRequestRepository.findByEmployeeId(employeeId);
     }
 

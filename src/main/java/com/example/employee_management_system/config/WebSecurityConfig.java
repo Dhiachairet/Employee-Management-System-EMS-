@@ -66,7 +66,7 @@ public class WebSecurityConfig {
                         // ===== PUBLIC ENDPOINTS =====
                         .requestMatchers("/", "/login", "/register", "/logout").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()  // This allows /api/auth/signup
+                        .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
 
                         // ===== ADMIN ONLY ROUTES =====

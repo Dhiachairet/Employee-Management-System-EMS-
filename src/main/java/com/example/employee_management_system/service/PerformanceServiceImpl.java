@@ -64,8 +64,7 @@ public class PerformanceServiceImpl implements PerformanceService {
 
     @Override
     public List<Performance> getPerformanceByEmployeeAndDateRange(Long employeeId, String startDate, String endDate) {
-        // For simplicity, returning all performances for the employee
-        // You can implement date filtering if needed
+
         return performanceRepository.findByEmployeeId(employeeId);
     }
 }

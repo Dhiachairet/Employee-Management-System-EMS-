@@ -82,7 +82,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Employee getEmployeeByEmail(String email) {
-        // Simply find the Employee, don't try to create from User
+
         return employeeRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Employee not found with email: " + email));
     }
@@ -97,7 +97,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeRepository.countByDepartmentId(departmentId);
     }
 
-    // Add this new method to check if user exists
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
