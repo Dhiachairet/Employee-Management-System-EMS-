@@ -24,7 +24,7 @@ public class HRController {
 
     @GetMapping("/dashboard")
     public String hrDashboard(Model model) {
-        // Get pending leave requests for HR dashboard
+
         List<LeaveRequest> pendingLeaves = leaveRequestService.getPendingLeaveRequests();
         long totalEmployees = employeeService.getTotalEmployees();
 

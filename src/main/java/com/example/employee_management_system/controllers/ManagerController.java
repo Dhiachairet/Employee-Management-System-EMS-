@@ -34,21 +34,21 @@ public class ManagerController {
         String email = authentication.getName();
 
         try {
-            // Get manager's own info
+
             Employee manager = employeeService.getEmployeeByEmail(email);
             model.addAttribute("manager", manager);
 
-            // Get manager's team (employees in same department)
+
             if (manager.getDepartment() != null) {
                 List<Employee> teamMembers = employeeService.getEmployeesByDepartment(manager.getDepartment().getId());
 
-                // Filter out the manager from the team list
+
                 teamMembers.removeIf(e -> e.getId().equals(manager.getId()));
 
                 model.addAttribute("teamMembers", teamMembers);
                 model.addAttribute("teamSize", teamMembers.size());
 
-                // Get pending leaves for team members
+
                 long pendingLeavesCount = 0;
                 for (Employee teamMember : teamMembers) {
                     List<LeaveRequest> pendingLeaves = leaveRequestService.getLeavesByEmployeeAndStatus(
@@ -74,7 +74,7 @@ public class ManagerController {
 
             if (manager.getDepartment() != null) {
                 List<Employee> teamMembers = employeeService.getEmployeesByDepartment(manager.getDepartment().getId());
-                // Filter out the manager from the team list
+
                 teamMembers.removeIf(e -> e.getId().equals(manager.getId()));
 
                 model.addAttribute("teamMembers", teamMembers);
@@ -98,13 +98,13 @@ public class ManagerController {
             Employee manager = employeeService.getEmployeeByEmail(email);
 
             if (manager.getDepartment() != null) {
-                // Get all employees in the department
+
                 List<Employee> teamMembers = employeeService.getEmployeesByDepartment(manager.getDepartment().getId());
 
-                // Get all leave requests for team members
+
                 List<LeaveRequest> teamLeaves = leaveRequestService.getAllLeaveRequests();
 
-                // Filter leaves to show only team member leaves (not manager's own leaves)
+
                 teamLeaves.removeIf(leave ->
                         leave.getEmployee().getId().equals(manager.getId()) ||
                                 !teamMembers.contains(leave.getEmployee())
@@ -142,7 +142,7 @@ public class ManagerController {
 
             if (manager.getDepartment() != null) {
                 List<Employee> teamMembers = employeeService.getEmployeesByDepartment(manager.getDepartment().getId());
-                // Filter out the manager
+
                 teamMembers.removeIf(e -> e.getId().equals(manager.getId()));
 
                 model.addAttribute("teamMembers", teamMembers);

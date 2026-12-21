@@ -25,7 +25,7 @@ public class ViewController {
 
     @GetMapping("/dashboard")
     public String dashboardPage(Authentication authentication) {
-        // Redirect based on user role
+
         if (authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) {
             return "redirect:/admin/dashboard";
         } else if (authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_HR"))) {

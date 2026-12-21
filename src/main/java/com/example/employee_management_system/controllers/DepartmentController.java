@@ -56,12 +56,12 @@ public class DepartmentController {
             departmentService.deleteDepartment(id);
             return "redirect:/admin/departments?success=Department deleted successfully";
         } catch (RuntimeException e) {
-            // Handle the exception by redirecting with an error message
+
             return "redirect:/admin/departments?error=" + encodeErrorMessage(e.getMessage());
         }
     }
 
-    // Helper method to encode error messages for URL
+
     private String encodeErrorMessage(String message) {
         if (message == null) return "";
         return message.replace(" ", "%20")

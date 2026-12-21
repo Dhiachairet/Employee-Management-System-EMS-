@@ -65,21 +65,21 @@ public class AdminController {
 
     @GetMapping("/reports")
     public String viewReports(Model model) {
-        // Get all leaves for analytics
+
         List<LeaveRequest> allLeaves = leaveRequestRepository.findAll();
         model.addAttribute("allLeaves", allLeaves);
 
-        // Get departments for filter
+
         List<Department> departments = departmentRepository.findAll();
         model.addAttribute("departments", departments);
 
-        // Calculate statistics
+
         long totalLeaves = allLeaves.size();
         long approvedLeaves = allLeaves.stream().filter(l -> "APPROVED".equals(l.getStatus())).count();
         long pendingLeaves = allLeaves.stream().filter(l -> "PENDING".equals(l.getStatus())).count();
         long rejectedLeaves = allLeaves.stream().filter(l -> "REJECTED".equals(l.getStatus())).count();
 
-        // Count by leave type
+
         long sickLeaves = allLeaves.stream().filter(l -> "SICK".equals(l.getLeaveType())).count();
         long vacationLeaves = allLeaves.stream().filter(l -> "VACATION".equals(l.getLeaveType())).count();
         long personalLeaves = allLeaves.stream().filter(l -> "PERSONAL".equals(l.getLeaveType())).count();
@@ -104,7 +104,7 @@ public class AdminController {
     private Map<String, Map<String, Long>> calculateDepartmentStats(List<LeaveRequest> leaves) {
         Map<String, Map<String, Long>> stats = new HashMap<>();
 
-        // Initialize with all departments
+
         List<Department> departments = departmentRepository.findAll();
         for (Department dept : departments) {
             Map<String, Long> deptStats = new HashMap<>();
@@ -115,7 +115,7 @@ public class AdminController {
             stats.put(dept.getName(), deptStats);
         }
 
-        // Add "No Department" category
+
         Map<String, Long> noDeptStats = new HashMap<>();
         noDeptStats.put("total", 0L);
         noDeptStats.put("approved", 0L);
@@ -123,7 +123,7 @@ public class AdminController {
         noDeptStats.put("rejected", 0L);
         stats.put("No Department", noDeptStats);
 
-        // Calculate statistics
+
         for (LeaveRequest leave : leaves) {
             String deptName = "No Department";
             if (leave.getEmployee() != null && leave.getEmployee().getDepartment() != null) {

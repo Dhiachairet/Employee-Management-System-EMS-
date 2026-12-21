@@ -88,7 +88,7 @@ public class AuthController {
                     .body(new MessageResponse("Error: Email is already in use!"));
         }
 
-        // Create new user's account
+
         User user = new User(signUpRequest.getEmail(),
                 encoder.encode(signUpRequest.getPassword()),
                 signUpRequest.getPhone());
@@ -128,22 +128,22 @@ public class AuthController {
 
         user.setRoles(roles);
 
-        // Create Employee directly instead of User + Employee
+
         Employee employee = new Employee();
         employee.setEmail(user.getEmail());
         employee.setPassword(user.getPassword());
         employee.setPhone(user.getPhone());
         employee.setRoles(user.getRoles());
 
-        // Set default employee fields
+
         employee.setPosition("Employee");
         employee.setSalary(0.0);
         employee.setHireDate(LocalDate.now());
 
-        // Save Employee (which will automatically save User due to inheritance)
+
         Employee savedEmployee = employeeRepository.save(employee);
 
-        // Don't need to save User separately since Employee extends User
+
 
         return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
     }

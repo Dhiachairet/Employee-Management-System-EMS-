@@ -36,7 +36,7 @@ public class EmployeeController {
             List<LeaveRequest> myLeaves = leaveRequestService.getLeaveRequestsByEmployeeId(employee.getId());
             model.addAttribute("myLeaves", myLeaves != null ? myLeaves : new ArrayList<>());
 
-            // Calculate statistics
+
             if (myLeaves != null && !myLeaves.isEmpty()) {
                 long totalLeaves = myLeaves.size();
                 long approvedLeaves = myLeaves.stream()
@@ -49,7 +49,7 @@ public class EmployeeController {
                         .filter(l -> "REJECTED".equals(l.getStatus()))
                         .count();
 
-                // Count by type
+
                 long sickLeaves = myLeaves.stream()
                         .filter(l -> "SICK".equals(l.getLeaveType()))
                         .count();
@@ -58,7 +58,7 @@ public class EmployeeController {
                         .count();
                 long otherLeaves = totalLeaves - sickLeaves - vacationLeaves;
 
-                // Calculate percentages
+
                 int sickPercentage = totalLeaves > 0 ? (int) Math.round((sickLeaves * 100.0) / totalLeaves) : 0;
                 int vacationPercentage = totalLeaves > 0 ? (int) Math.round((vacationLeaves * 100.0) / totalLeaves) : 0;
                 int otherPercentage = totalLeaves > 0 ? (int) Math.round((otherLeaves * 100.0) / totalLeaves) : 0;
@@ -74,7 +74,7 @@ public class EmployeeController {
                 model.addAttribute("vacationPercentage", vacationPercentage);
                 model.addAttribute("otherPercentage", otherPercentage);
             } else {
-                // Set default values
+
                 model.addAttribute("totalLeaves", 0);
                 model.addAttribute("approvedLeaves", 0);
                 model.addAttribute("pendingLeaves", 0);
@@ -88,7 +88,7 @@ public class EmployeeController {
             }
 
         } catch (Exception e) {
-            // Create a dummy employee object with basic info
+
             Employee dummyEmployee = new Employee();
             dummyEmployee.setEmail(email);
             dummyEmployee.setPosition("Employee");
@@ -119,7 +119,7 @@ public class EmployeeController {
             Employee employee = employeeService.getEmployeeByEmail(email);
             model.addAttribute("employee", employee);
         } catch (Exception e) {
-            // Create a dummy employee object with basic info
+
             Employee dummyEmployee = new Employee();
             dummyEmployee.setEmail(email);
             dummyEmployee.setPosition("Employee");
@@ -141,7 +141,7 @@ public class EmployeeController {
             model.addAttribute("employee", employee);
             model.addAttribute("leaveRequests", leaveRequests != null ? leaveRequests : new ArrayList<>());
 
-            // Calculate statistics
+
             if (leaveRequests != null && !leaveRequests.isEmpty()) {
                 long totalLeaves = leaveRequests.size();
                 long approvedLeaves = leaveRequests.stream()
@@ -217,7 +217,7 @@ public class EmployeeController {
         try {
             Employee employee = employeeService.getEmployeeByEmail(email);
 
-            // Validate dates
+
             if (leaveRequest.getStartDate() == null || leaveRequest.getEndDate() == null) {
                 model.addAttribute("error", "Please select both start and end dates");
                 model.addAttribute("employee", employee);
@@ -225,7 +225,7 @@ public class EmployeeController {
                 return "employee/apply_leave";
             }
 
-            // Validate end date is not before start date
+
             if (leaveRequest.getEndDate().isBefore(leaveRequest.getStartDate())) {
                 model.addAttribute("error", "End date cannot be before start date");
                 model.addAttribute("employee", employee);
@@ -233,11 +233,11 @@ public class EmployeeController {
                 return "employee/apply_leave";
             }
 
-            // Set employee and status
+
             leaveRequest.setEmployee(employee);
             leaveRequest.setStatus("PENDING");
 
-            // Save leave request
+
             leaveRequestService.createLeaveRequest(leaveRequest);
 
             return "redirect:/employee/leaves?success=Leave applied successfully! It will be reviewed by HR.";
