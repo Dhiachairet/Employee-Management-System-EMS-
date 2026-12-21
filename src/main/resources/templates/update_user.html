@@ -204,6 +204,18 @@
                                     <input type="text" class="form-control" th:field="*{position}" placeholder="e.g., Software Developer">
                                 </div>
                             </div>
+                            <div class="mb-3">
+                                <label for="departmentId" class="form-label">Department</label>
+                                <select name="departmentId" id="departmentId" class="form-select">
+                                    <option value="">-- Select Department --</option>
+                                    <option th:each="dept : ${departments}"
+                                            th:value="${dept.id}"
+                                            th:text="${dept.name}"
+                                            th:selected="${employee != null and employee.department != null and employee.department.id == dept.id}">
+                                    </option>
+                                </select>
+                                <div class="form-text">Assign employee to a department (optional)</div>
+                            </div>
 
                             <div class="row mb-4">
                                 <div class="col-md-6">

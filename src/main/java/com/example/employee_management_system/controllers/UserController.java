@@ -139,16 +139,20 @@ public class UserController {
     @GetMapping("/edit/{id}")
     public String showUpdateForm(@PathVariable("id") Long id, Model model) {
         try {
-            // Try to get Employee first
+
             Employee employee = employeeRepository.findById(id)
                     .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
+            List<Department> departments = departmentService.getAllDepartments();
             model.addAttribute("employee", employee);
+            model.addAttribute("departments", departments);
             return "update_user";
         } catch (Exception e) {
-            // Fallback to User if Employee not found
+
             User user = userService.getUserById(id);
             if (user != null) {
+                List<Department> departments = departmentService.getAllDepartments();
                 model.addAttribute("user", user);
+                model.addAttribute("departments", departments);
                 return "update_user";
             } else {
                 return "redirect:/admin/employees?error=User not found";
@@ -163,23 +167,23 @@ public class UserController {
                              @RequestParam(required = false) Long departmentId) {
 
         try {
-            // Get existing employee
+
             Employee existingEmployee = employeeRepository.findById(id)
                     .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 
-            // Update basic info
+
             existingEmployee.setEmail(employee.getEmail());
             existingEmployee.setPhone(employee.getPhone());
             existingEmployee.setPosition(employee.getPosition());
             existingEmployee.setSalary(employee.getSalary());
             existingEmployee.setHireDate(employee.getHireDate());
 
-            // Update password if provided
+
             if (password != null && !password.trim().isEmpty()) {
                 existingEmployee.setPassword(passwordEncoder.encode(password));
             }
 
-            // Update department if provided
+
             if (departmentId != null) {
                 try {
                     Department department = departmentService.getDepartmentById(departmentId);
@@ -201,13 +205,13 @@ public class UserController {
     @Transactional
     public String deleteUser(@PathVariable("id") Long id) {
         try {
-            // First try to delete Employee (which will cascade to User due to inheritance)
+
             if (employeeRepository.existsById(id)) {
-                // Get the employee first to check if it exists
+
                 Employee employee = employeeRepository.findById(id)
                         .orElseThrow(() -> new RuntimeException("Employee not found with id: " + id));
 
-                // Delete all leave requests for this employee first
+
                 List<com.example.employee_management_system.entity.LeaveRequest> leaveRequests =
                         leaveRequestRepository.findByEmployeeId(id);
 
@@ -215,10 +219,10 @@ public class UserController {
                     leaveRequestRepository.deleteAll(leaveRequests);
                 }
 
-                // Now delete the employee
+
                 employeeRepository.deleteById(id);
             } else {
-                // If no Employee record, delete User
+
                 userService.deleteUser(id);
             }
             return "redirect:/admin/employees?success=User deleted successfully";
@@ -229,7 +233,7 @@ public class UserController {
         }
     }
 
-    // Helper method to encode URL parameters
+
     private String encodeUrlParameter(String param) {
         return param.replace(" ", "%20")
                 .replace("[", "%5B")
