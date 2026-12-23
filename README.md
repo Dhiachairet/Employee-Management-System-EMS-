@@ -50,3 +50,19 @@ A full-stack HR management platform built with Spring Boot, featuring role-based
    ./mvnw spring-boot:run
 ```
 5. Visit `http://localhost:8801`
+
+## Run with Docker
+
+`docker-compose.yml` starts MySQL 8.4 and the app (built with the multi-stage `Dockerfile`):
+
+```bash
+docker compose up --build
+```
+
+The app waits for MySQL to be healthy, then listens on `http://localhost:8801`. Database data is kept in the `db-data` volume.
+For anything beyond local testing, put a real key in a `.env` file next to `docker-compose.yml`:
+
+```bash
+JWT_SECRET=<base64 key>
+DB_PASSWORD=<database password>
+```
